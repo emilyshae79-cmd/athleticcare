@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dr. Hannah Sauceda | Sports Chiropractic & Athletic Rehab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sports-focused chiropractic care with Dr. Hannah Sauceda. Athletic rehab after injury, performance care, and injury prevention for active adults and student athletes." />
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --dark: #0f172a;
+      --light: #f9fafb;
+      --accent: #f97316;
+      --text: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: white;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: var(--primary-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary-light);
+    }
+
+    .hero {
+      background: radial-gradient(circle at top left, #0f766e 0, #0f172a 60%, #020617 100%);
+      color: white;
+      padding: 4rem 1.25rem 4.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 3vw + 1.3rem, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary-light);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #e5e7eb;
+      max-width: 36rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tag {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.25rem 0.8rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      color: white;
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-card {
+      background-color: rgba(15, 23, 42, 0.9);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .hero-stat {
+      padding: 0.75rem;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .hero-stat span.num {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+
+    .hero-stat span.label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    section {
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+      text-align: left;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+
+    .section-header p {
+      color: #6b7280;
+      font-size: 0.95rem;
+      max-width: 36rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(148, 163, 184, 0.25);
+      border: 1px solid #e5e7eb;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background-color: #ecfdf5;
+      color: #047857;
+      margin-bottom: 0.65rem;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #22c55e;
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+
+    .about-card p {
+      font-size: 0.92rem;
+      color: #4b5563;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .about-list li {
+      display: flex;
+      gap: 0.4rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 0.35rem;
+    }
+
+    .check {
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.2rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 6px 18px rgba(148, 163, 184, 0.18);
+    }
+
+    .service-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .service-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 24px rgba(148, 163, 184, 0.25);
+      border: 1px solid #e5e7eb;
+    }
+
+    .contact-card form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid rgba(45, 212, 191, 0.8);
+      border-color: transparent;
+    }
+
+    .contact-details {
+      font-size: 0.9rem;
+      color: #4b5563;
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .contact-details span.label {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.75rem;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-inner a {
+      color: #e5e7eb;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Dr. Hannah <span>Sauceda</span></div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Athletic Rehab</a></li>
+          <li><a href="#prevention">Injury Prevention</a></li>
+          <li><a href="#contact">Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tags">
+          <span class="tag">Sports Chiropractic</span>
+          <span class="tag">Athletic Rehab</span>
+          <span class="tag">Injury Prevention</span>
+        </div>
+        <h1>
+          Helping athletes move with confidence,
+          <span>from rehab to return-to-play.</span>
+        </h1>
+        <p>
+          Dr. Hannah Sauceda combines chiropractic care, active rehab, and performance-based movement
+          to help athletes recover from injury, reduce pain, and get back to the sports they love —
+          stronger and smarter than before.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Request an Appointment</a>
+          <a href="#services" class="btn btn-ghost">View Athletic Rehab Services</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Chiropractic care built for athletes.</h2>
+        <p>
+          From game-day tweaks to long-term rehab, care is tailored around your sport, position, and goals —
+          not a one-size-fits-all plan.
+        </p>
+
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <span class="num">Sport-Specific Rehab</span>
+            <span class="label">Programs focused on real movement patterns, not just machines.</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">Injury Risk Screening</span>
+            <span class="label">Identify mobility and strength gaps that can lead to overuse injuries.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Meet Dr. Hannah Sauceda</h2>
+        <p>
+          A sports-focused chiropractor passionate about helping student-athletes, weekend warriors,
+          and active families move well, perform better, and stay in the game.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p>
+            Dr. Hannah understands the demands of training cycles, practices, tournaments, and game day.
+            Her approach blends evidence-informed chiropractic care with active rehabilitation to support
+            your full return-to-play — not just pain relief.
+          </p>
+          <p>
+            Whether you are rehabbing a sprain, dealing with overuse pain, or trying to prevent the next injury,
+            each plan is tailored to your sport, your schedule, and your long-term goals.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Athlete-Centered Care
+          </div>
+          <h3>What you can expect:</h3>
+          <ul class="about-list">
+            <li><span class="check">•</span> Focused one-on-one sessions with time to ask questions and understand your plan.</li>
+            <li><span class="check">•</span> Movement-based exams that look beyond the injured area to the whole chain.</li>
+            <li><span class="check">•</span> Hands-on chiropractic care, soft-tissue work, and corrective exercise.</li>
+            <li><span class="check">•</span> Clear home programs to keep you progressing between visits.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATHLETIC REHAB / SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Athletic Rehab & Performance Care</h2>
+        <p>
+          Built around movement, strength, and sport demands — not just lying on a table.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-badge">Post-Injury Rehab</div>
+          <h3>Return-to-Play Progressions</h3>
+          <p>
+            Step-by-step plans to bridge the gap between basic rehab and real game movement,
+            designed to coordinate with your coach or training staff when needed.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">Spine & Joint Care</div>
+          <h3>Chiropractic Adjustments</h3>
+          <p>
+            Evidence-informed chiropractic care to help improve joint motion, reduce stiffness,
+            and support better mechanics in sport-specific positions.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">Soft Tissue</div>
+          <h3>Muscle & Tendon Care</h3>
+          <p>
+            Targeted soft-tissue techniques to address tight or overworked areas common in throwing,
+            sprinting, jumping, and change-of-direction sports.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">Performance</div>
+          <h3>Movement & Strength Coaching</h3>
+          <p>
+            Corrective exercise and strength coaching to support better movement patterns and
+            reduce the chance of repeat injuries.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INJURY PREVENTION -->
+  <section id="prevention">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Injury Prevention & Seasonal Planning</h2>
+        <p>
+          Smart training and recovery strategies to help athletes stay healthy through pre-season, in-season,
+          and off-season work.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Screening & Movement Prep</h3>
+          <p>
+            Identify red flags before they become injuries. Screenings can highlight mobility or strength gaps
+            that place extra stress on key joints and tissues.
+          </p>
+          <ul class="about-list">
+            <li><span class="check">•</span> Pre-season movement and mobility screens</li>
+            <li><span class="check">•</span> Sport and position-specific needs assessment</li>
+            <li><span class="check">•</span> Warm-up and prep routines tailored to your sport</li>
+          </ul>
+        </div>
+
+        <div>
+          <p>
+            Dr. Hannah also works with teams and coaches to support healthy training loads and recovery strategies.
+            Education around sleep, hydration, and load management can play a major role in reducing overuse injuries.
+          </p>
+          <p>
+            Whether you are an individual athlete, a parent, or a coach, prevention planning can be built around your
+            team’s practice schedule and competition calendar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Request an Appointment</h2>
+        <p>
+          Ready to start rehab, address nagging pain, or build an injury prevention plan?
+          Send a message below and our office will follow up with scheduling options.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Send a Message</h3>
+          <!-- NOTE: For GitHub Pages, this form won't submit unless you hook it up to a service (Formspree, Netlify Forms, etc.) -->
+          <form>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Full name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="athlete">Athlete / Sport (optional)</label>
+              <input id="athlete" type="text" placeholder="e.g., Varsity soccer, club volleyball" />
+            </div>
+            <div>
+              <label for="message">How can we help?</label>
+              <textarea id="message" placeholder="Tell us briefly about your injury, pain, or goals."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-content:center; margin-top:0.25rem;">
+              Submit (Sample Form)
+            </button>
+          </form>
+          <div class="badge-inline">
+            Note: Connect this form to your preferred email or form service before using in practice.
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-card" style="margin-bottom:1.25rem;">
+            <h3>Clinic Info</h3>
+            <div class="contact-details">
+              <div>
+                <span class="label">Email: </span>
+                <a href="mailto:info@drhannahsauceda.com">info@drhannahsauceda.com</a>
+              </div>
+              <div>
+                <span class="label">Phone: </span>
+                (555) 555-5555
+              </div>
+              <div>
+                <span class="label">Location: </span>
+                Your Clinic Address Here<br />
+                City, State ZIP
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>New Athlete Checklist</h3>
+            <p style="font-size:0.9rem; color:#4b5563;">
+              For your first visit, consider bringing:
+            </p>
+            <ul class="about-list" style="margin-top:0.5rem;">
+              <li><span class="check">•</span> Recent imaging or reports (if available)</li>
+              <li><span class="check">•</span> List of current medications and supplements</li>
+              <li><span class="check">•</span> Practice / game schedule</li>
+              <li><span class="check">•</span> Comfortable clothing for movement testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Dr. Hannah Sauceda. All rights reserved.</div>
+      <div>
+        <!-- Replace this with your real privacy policy URL when ready -->
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
